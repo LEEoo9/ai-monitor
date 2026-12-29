@@ -433,7 +433,7 @@ fn open_login_window(app: AppHandle, id: String, url: String, title: String) -> 
         let _ = w.set_focus();
         return Ok(());
     }
-    let parsed: tauri::Url = url.parse().map_err(|e| e.to_string())?;
+    let parsed = tauri::Url::parse(&url).map_err(|e| e.to_string())?;
     tauri::WebviewWindowBuilder::new(&app, &label, tauri::WebviewUrl::External(parsed))
         .title(title)
         .inner_size(980.0, 760.0)
@@ -466,7 +466,7 @@ fn detect_installed() -> HashMap<String, InstalledInfo> {
         ("grok", &["grok"]),
     ];
     let mut names: Vec<String> = Vec::new();
-    let mut scan_dir = |dir: PathBuf, depth: u32, names: &mut Vec<String>| {
+    let scan_dir = |dir: PathBuf, depth: u32, names: &mut Vec<String>| {
         fn walk(dir: &std::path::Path, depth: u32, names: &mut Vec<String>) {
             if depth == 0 {
                 return;
