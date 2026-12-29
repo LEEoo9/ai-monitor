@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI 状态监视器</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header data-tauri-drag-region>
+  <div class="brand" data-tauri-drag-region>
+    <div class="logo">⚡</div>
+    <div data-tauri-drag-region>
+      <div class="title">AI 状态监视器</div>
+      <div class="subtitle" id="updated">正在检测…</div>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="pinBtn" title="始终置顶">📌</button>
+    <button id="refreshBtn" title="立即刷新">↻</button>
+    <button id="settingsBtn" title="设置">⚙</button>
+    <button id="minBtn" title="最小化到托盘">—</button>
+    <button id="closeBtn" title="关闭到托盘">✕</button>
+  </div>
+</header>
+
+<main id="grid"></main>
+
+<section id="settings" class="hidden">
+  <div class="settings-head">
+    <h2>设置</h2>
+    <button id="settingsClose">✕</button>
+  </div>
+  <p class="hint">API Key 只保存在本机配置目录，不上传、不进代码仓库。没有 Key 的平台显示「未配置」，状态灯只代表公开状态页/连通性。手动用量为你填写的估算，会明确标注。</p>
+  <label class="row"><span>刷新间隔（秒）</span><input id="intervalInput" type="number" min="15" max="3600" step="15"/></label>
+  <label class="row"><span>始终置顶</span><input id="ontopInput" type="checkbox"/></label>
+  <label class="row"><span>隐藏本机未安装的平台</span><input id="hideNotInstalledInput" type="checkbox"/></label>
+  <div id="platformSettings"></div>
+  <button id="saveSettings" class="primary">保存设置</button>
+</section>
+
+<footer>
+  <span id="summary">—</span>
+  <span class="foot-note">真实数据与手动估算均已标注</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
